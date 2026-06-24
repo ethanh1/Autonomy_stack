@@ -1,4 +1,4 @@
-# Hivemind
+# Ocean
 
 Scale-invariant distributed autonomy stack — same coordination primitives from micro-drones to autonomous fighters.
 
