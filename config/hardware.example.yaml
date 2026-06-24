@@ -1,0 +1,31 @@
+# Hivemind hardware node — companion computer (Pi / Jetson / NUC)
+#
+# Copy to /etc/hivemind/node.yaml and edit for your airframe.
+
+agent_id: "drone-01"           # unique in swarm
+swarm_id: "alpha"
+profile: "quad_recon"          # see hivemind.agent.profiles
+role: "scout"                  # scout | strike | relay | leader
+
+# Flight controller MAVLink (pick one)
+autopilot_connection: "serial:/dev/ttyUSB0:57600"
+# autopilot_connection: "udp:127.0.0.1:14550"      # SITL
+# autopilot_connection: "udpin:0.0.0.0:14550"     # listen for FC UDP
+# autopilot_connection: "tcp:192.168.1.10:5760"    # Ethernet FC
+
+# Swarm mesh datalink (separate radio/WiFi from GCS port 14550)
+swarm_transport: "udp"
+swarm_udp_group: "239.0.0.1"
+swarm_udp_port: 5777
+
+telemetry_hz: 5.0
+heartbeat_hz: 1.0
+goto_tolerance_m: 15.0
+default_cruise_speed_mps: 8.0
+
+require_gps_lock: true
+min_satellites: 6
+simulate_link_effects: false
+
+# geofence_enabled: true
+# geofence_radius_m: 2000.0
